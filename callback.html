@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok Authorization — Funny Ev4ryth1ng</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 80px auto; padding: 0 24px; text-align: center; color: #222; }
+    .box { background: #f0fdf4; border: 2px solid #22c55e; border-radius: 12px; padding: 32px; margin-top: 32px; }
+    .error { background: #fef2f2; border-color: #ef4444; }
+    h1 { font-size: 1.5rem; }
+    code { display: block; background: #1e1e1e; color: #4ade80; padding: 16px; border-radius: 8px; font-size: 0.9rem; word-break: break-all; margin: 16px 0; cursor: pointer; }
+    .hint { font-size: 0.85rem; color: #666; margin-top: 8px; }
+    button { background: #22c55e; color: white; border: none; padding: 10px 24px; border-radius: 8px; font-size: 1rem; cursor: pointer; margin-top: 8px; }
+    button:hover { background: #16a34a; }
+  </style>
+</head>
+<body>
+  <h1>Funny Ev4ryth1ng</h1>
+  <div id="result"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+    const div = document.getElementById('result');
+
+    if (error) {
+      div.innerHTML = `<div class="box error"><h2>Autorisation refusée</h2><p>${error}</p></div>`;
+    } else if (code) {
+      div.innerHTML = `
+        <div class="box">
+          <h2>✓ Autorisation réussie !</h2>
+          <p>Copie ce code et colle-le dans le terminal :</p>
+          <code id="code">${code}</code>
+          <button onclick="copier()">Copier le code</button>
+          <p class="hint">Puis retourne dans le terminal et appuie sur Entrée.</p>
+        </div>`;
+    } else {
+      div.innerHTML = `<div class="box error"><h2>Aucun code reçu.</h2><p>Relance le script et réessaie.</p></div>`;
+    }
+
+    function copier() {
+      navigator.clipboard.writeText(document.getElementById('code').innerText);
+      document.querySelector('button').innerText = 'Copié !';
+    }
+  </script>
+</body>
+</html>
